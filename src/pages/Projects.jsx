@@ -9,6 +9,7 @@ import image4 from '../images/project4.png';
 import project5 from '../images/project5.png';
 import project6 from '../images/project6.png';
 import project7 from '../images/project7.png';
+import project8 from '../images/project8.png';
 
 const projectsData = [
   {
@@ -22,7 +23,17 @@ const projectsData = [
     github: "https://github.com/bilalshezad/ai-resume-analyzer-backend"
   },
   {
-    id: 2,
+    id : 2,
+    title : "Ecomerce website.",
+    category : "Full Stack",
+    image : project8,
+    description : "An ecommerce website for selling clothes.",
+    tags : ["React JS" , "Node Js" , "Express JS" , "MongoDB" , "Framer-Motion" ,"Tailwind CSS"],
+    live : "https://thrift-store-shopping-website-front.vercel.app",
+    github : "https://github.com/bilalshezad/ThriftStore-Shopping-Website-FrontEnd"
+  },
+  {
+    id: 3,
     title: "Coffee Website",
     category: "Frontend",
     image: coffeWebsite,
@@ -48,8 +59,8 @@ const projectsData = [
     image: portfolio,
     description: "A personal website to show case my skills and projects.",
     tags: ["Node", "Express", "MongoDB", "React", "Tailwind"],
-    live: "https",
-    github: ""
+    live: "https://bilal-shezad-protfolio.vercel.app",
+    github: "https://github.com/bilalshezad/BilalShezadProtfolio"
   },
   {
     id: 5,
