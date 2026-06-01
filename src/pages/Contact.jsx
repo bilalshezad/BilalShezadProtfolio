@@ -7,6 +7,7 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState({ loading: false, success: false, error: null });
   const [showAlert, setShowAlert] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -20,6 +21,11 @@ const Contact = () => {
       await axios.post('https://bilal-shezad-portfolio-backend.vercel.app/api/contact', formData);
       setStatus({ loading: false, success: true, error: null });
       setFormData({ name: '', email: '', message: '' });
+      setShowSuccess(true);
+
+      setTimeout(() => {
+        setShowSuccess(false);
+      }, 3000);
     } catch (err) {
       setStatus({ loading: false, success: false, error: 'Failed to send message. Please try again.' });
     }
@@ -34,7 +40,7 @@ const Contact = () => {
     const whatsappUrl = `https://wa.me/923362915232?text=${encodeURIComponent(
       `Name: ${formData.name}\nMessage: ${formData.message}`
     )}`;
-    
+
     window.open(whatsappUrl, '_blank');
   };
 
@@ -74,6 +80,52 @@ const Contact = () => {
               </motion.div>
             </div>
           )}
+
+          {showSuccess && (
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/40 backdrop-blur-sm">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5, rotate: -5 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                exit={{ opacity: 0, scale: 0.5, y: 50 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="glass p-8 rounded-3xl border border-green-500/30 shadow-2xl max-w-sm w-full text-center bg-white/5 dark:bg-zinc-900/50 backdrop-blur-lg"
+              >
+                <div className="w-24 h-24 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 relative">
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.1, 1],
+                    }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 2
+                    }}
+                  >
+                    <Mail size={40} className="text-green-500" />
+                  </motion.div>
+                  <motion.div
+                    initial={{ x: -20, y: 20, opacity: 0 }}
+                    animate={{ x: 20, y: -20, opacity: 1 }}
+                    transition={{ delay: 0.2, duration: 0.8, type: "spring" }}
+                    className="absolute top-0 right-0 text-green-400"
+                  >
+                    <Send size={24} />
+                  </motion.div>
+                </div>
+                <h3 className="text-3xl font-bold mb-3 text-green-500 tracking-tight">Success!</h3>
+                <p className="text-zinc-600 dark:text-zinc-300 md:text-lg mb-8 font-medium">
+                  Gmail sent successfully!
+                </p>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setShowSuccess(false)}
+                  className="w-full py-4 bg-green-500 text-white rounded-2xl font-bold shadow-lg shadow-green-500/30 transition-all hover:bg-green-600"
+                >
+                  Awesome!
+                </motion.button>
+              </motion.div>
+            </div>
+          )}
         </AnimatePresence>
       </motion.div>
       <div className="container mx-auto px-6">
@@ -96,8 +148,8 @@ const Contact = () => {
                 { icon: <MessageSquare />, title: "Chat on WhatsApp", detail: "+92 336 2915232", clickable: true },
                 { icon: <MapPin />, title: "Location", detail: "Karachi, Pakistan" }
               ].map((item, i) => (
-                <motion.div 
-                  key={i} 
+                <motion.div
+                  key={i}
                   whileHover={{ scale: 1.02, x: 10 }}
                   className="flex items-center space-x-6 p-6 glass rounded-3xl border border-zinc-100 dark:border-zinc-900 hover:border-blue-500/30 transition-all duration-300 group cursor-default"
                 >
